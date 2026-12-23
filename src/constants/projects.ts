@@ -19,90 +19,14 @@ export interface ProjectItem {
     note?: string;
   };
   metrics?: string;
+  image?: string;
   codeSnippet: CodeSnippet;
 }
 
 export const PROJECTS: ProjectItem[] = [
   {
-    title: "SkyCare — Logística Médica Aérea",
-    category: "Arquitetura Distribuída & Backend",
-    description: "Plataforma de alta criticidade para logística médica aérea. Segurança JWT (Zero Trust Frontend), integração Mercado Pago e geração de PDFs com Puppeteer. Migração da stack legada (PHP/Slim 4) para Bun + ElysiaJS com tipagem ponta a ponta via Eden Treaty, Drizzle ORM e PostgreSQL.",
-    architectureHighlight: "CI/CD automatizado via GitHub Actions com testes e deploy contínuo via SSH com Docker + Traefik e SSL automático.",
-    tags: ["Bun", "ElysiaJS", "React 19", "Drizzle ORM", "PostgreSQL", "Docker", "Traefik", "GitHub Actions", "TypeScript"],
-    links: {
-      demo: "https://skycare.com.br",
-      note: "Código Privado / Sob consulta"
-    },
-    metrics: "Zero Trust + CI/CD Automatizado",
-    codeSnippet: {
-      fileName: "src/routes/flight-dispatch.ts",
-      language: "TypeScript",
-      code: `import { Elysia, t } from 'elysia';
-import { db } from '@/db';
-import { flights } from '@/db/schema';
-import { verifyJWT } from '@/middlewares/auth';
-
-export const flightRoutes = new Elysia({ prefix: '/api/v1/flights' })
-  .use(verifyJWT)
-  .post('/dispatch', async ({ body, user }) => {
-    // Validação Zero Trust de missão de transporte médico
-    const mission = await db.insert(flights).values({
-      patientPriority: body.priority,
-      destinationHospital: body.destinationHospital,
-      coordinatorId: user.id,
-      status: 'AIRBORNE'
-    }).returning();
-
-    return { success: true, missionId: mission[0].id };
-  }, {
-    body: t.Object({
-      priority: t.String(),
-      destinationHospital: t.String()
-    })
-  });`
-    }
-  },
-  {
-    title: "FutTest — Gestão Esportiva & Mobile",
-    category: "Mobile & Clean Architecture",
-    description: "Plataforma completa publicada na App Store e Google Play com 8 papéis de usuário (RBAC). Backend em Node.js/TypeScript seguindo Clean Architecture (Domínio, Casos de Uso, Infra) com Prisma ORM e PostgreSQL em Docker Compose. App Mobile em Flutter/Dart feature-first com Isar DB para dados offline e pagamentos dinâmicos via PIX.",
-    architectureHighlight: "Pipeline de vídeo para avaliação de atletas (Chewie), push notifications via Firebase e processamento pesado de JSON em Isolates (compute()) a 60 FPS.",
-    tags: ["Flutter", "Dart", "Node.js", "Clean Architecture", "Prisma", "PostgreSQL", "Firebase", "Docker"],
-    links: {
-      appStore: "https://apps.apple.com/br/app/futtest/id6755794060",
-      playStore: "https://play.google.com/store/apps/details?id=com.futtest.futtestapp",
-      note: "Publicado na App Store & Google Play"
-    },
-    metrics: "600+ Commits · 30+ PRs · 60 FPS",
-    codeSnippet: {
-      fileName: "src/modules/athletes/evaluate-athlete.use-case.ts",
-      language: "TypeScript",
-      code: `export class EvaluateAthleteUseCase {
-  constructor(
-    private athleteRepo: IAthleteRepository,
-    private notificationService: IFirebaseNotificationService
-  ) {}
-
-  async execute(input: EvaluateAthleteDTO): Promise<EvaluationResult> {
-    const athlete = await this.athleteRepo.findById(input.athleteId);
-    if (!athlete) throw new AthleteNotFoundError();
-
-    const evaluation = athlete.addScore(input.metrics);
-    await this.athleteRepo.save(athlete);
-
-    // Notificação push em background para responsáveis e clube
-    await this.notificationService.sendPush(athlete.guardianFCM, {
-      title: 'Novo Relatório de Desempenho ⚽',
-      body: \`Avaliação física atualizada: \${input.metrics.overallScore} pts\`
-    });
-
-    return { evaluationId: evaluation.id, status: 'PUBLISHED' };
-  }
-}`
-    }
-  },
-  {
     title: "TOBI — NASA Space Apps Challenge 2025",
+    image: "/projects/tobi.webp",
     category: "Hackathon Mundial 48h · Clima & IA",
     description: "Desenvolvido sob alta pressão no desafio 'Will It Rain on My Parade?'. Responsável por 100% do Frontend Multiplataforma (Web & Mobile) em Flutter/Dart. Seleção geográfica hierárquica (CountriesNow + Open-Meteo) e integração com API em Flask consumindo a NASA POWER API.",
     architectureHighlight: "Séries temporais diárias (2013-2024 para T2M, WS2M e PRECTOTCORR) com previsão estatística de extremos climáticos e relatórios em linguagem natural.",
@@ -136,6 +60,7 @@ export const flightRoutes = new Elysia({ prefix: '/api/v1/flights' })
   },
   {
     title: "Acessibilidade Digital PcD",
+    image: "/projects/acessibilidade-pcd.webp",
     category: "Web Scraping & Auditoria WCAG",
     description: "Solução full-stack para auditoria automatizada de acessibilidade web baseada nas diretrizes internacionais WCAG. Motor de análise heurística com FastAPI, Playwright e BeautifulSoup4, gerando relatórios técnicos estruturados e dashboard interativo.",
     architectureHighlight: "Scraping assíncrono com Playwright para renderização profunda de SPAs e identificação automatizada de barreiras de acessibilidade visual e motora.",
@@ -168,6 +93,7 @@ async def audit_accessibility(target_url: str) -> AccessibilityReport:
   },
   {
     title: "Atria Team Management",
+    image: "/projects/atria-management.webp",
     category: "Full Stack Interno & Governança",
     description: "Plataforma Full Stack para gerenciamento interno de membros, alocação de squads e projetos da Atria Junior. Centralização de dados, automatização de processos operacionais e acompanhamento de entregas em tempo real.",
     architectureHighlight: "Modelagem relacional de alta integridade com Prisma ORM sobre PostgreSQL e interface administrativa moderna em Next.js com Server Components.",
@@ -176,7 +102,7 @@ async def audit_accessibility(target_url: str) -> AccessibilityReport:
       github: "https://github.com/SMLeSilva/atria-management",
       demo: "https://atria-management.vercel.app/"
     },
-    metrics: "Governança de 16+ Membros & Projetos",
+    metrics: "Governança de 12 Pessoas em 4 Projetos",
     codeSnippet: {
       fileName: "app/actions/squad-allocation.ts",
       language: "TypeScript",
@@ -201,15 +127,15 @@ export async function allocateMemberToSquad(formData: FormData) {
   },
   {
     title: "Data Engine — Risco de Crédito (BCB + DuckDB + GenAI)",
+    image: "/projects/risco-credito.webp",
     category: "Data Engineering & Análise Financeira",
-    description: "Pipeline Python que consome a API SGS do Banco Central para analisar Selic, comprometimento de renda e inadimplência por modalidade com correlações defasadas de 6 meses. Análise NPL 90+ por segmento via SQL (DuckDB) sobre carteira sintética de 5.000 clientes, com benchmark a indicadores públicos de crédito consignado de uma instituição financeira de referência nacional.",
+    description: "Agente de IA que responde perguntas com dados públicos do Banco Central e confere cada número citado. 19 de 20 perguntas aprovadas em avaliação própria.",
     architectureHighlight: "Módulo de IA Generativa estruturado com dataclasses Python (schema JSON explícito, separação entre geração e renderização) para briefing executivo automatizado e régua de cobrança com score de urgência; fallback local sem quebra de pipeline.",
-    tags: ["Python", "pandas", "NumPy", "DuckDB", "SQL", "Matplotlib", "API BCB SGS", "GenAI", "Análise de Risco"],
+    tags: ["Python", "pandas", "FastAPI", "GitHub Actions"],
     links: {
-      kaggle: "https://www.kaggle.com/code/smlesilva/data-engine-macro-benchmarking",
-      note: "Notebook público no Kaggle"
+      demo: "https://pipeline-credito-ia-generativa.vercel.app"
     },
-    metrics: "5.000 clientes · API BCB · LLM Estruturado",
+    metrics: "19 de 20 perguntas aprovadas em avaliação própria",
     codeSnippet: {
       fileName: "analysis/credit_risk_engine.py",
       language: "Python",
@@ -270,5 +196,19 @@ def gerar_briefing(kpis: dict) -> BriefingExecutivo:
         return estruturado
     return _regra_local(kpis)   # fallback — nunca quebra o pipeline`
     }
+  },
+  {
+    title: "Site Para Todos — GL Semijoias",
+    image: "/projects/gl-semijoias.webp",
+    category: "Extensão Universitária · FT/UNICAMP",
+    description: "Projeto de extensão universitária da Faculdade de Tecnologia da Unicamp que desenvolve sites para pequenos negócios. O site entregue foi o catálogo da GL Semijoias, com categorias de produtos e pedidos pelo WhatsApp. Desenvolvido em dupla e concluído em novembro de 2026.",
+    architectureHighlight: "Catálogo online da GL Semijoias entregue pelo projeto de extensão Site Para Todos.",
+    tags: ["Extensão universitária", "Desenvolvimento web", "Catálogo online"],
+    links: {
+      demo: "https://gl-semijoias-peach.vercel.app",
+      github: "https://github.com/SMLeSilva/GL-Semijoias"
+    },
+    metrics: "Feito em dupla · Concluído em Nov/2026",
+    codeSnippet: { fileName: "", language: "", code: "" }
   }
 ];

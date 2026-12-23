@@ -13,15 +13,15 @@ export const EXPERIENCES: ExperienceItem[] = [
     period: "Jan 2026 — Presente",
     description: [
       "Assumiu voluntariamente a coordenação para reverter um projeto travado há mais de 1 ano que ameaçava a saúde financeira da empresa; refatorou sozinho a arquitetura com foco em pragmatismo, destravando a equipe.",
-      "Coordenação e capacitação técnica de 16 membros na execução simultânea de 6 projetos de software, acompanhando ciclos semanais, promovendo revisões de código (code reviews) e garantindo 100% dos prazos.",
+      "Coordenação e capacitação técnica de 12 pessoas na execução de 4 projetos de software, acompanhando ciclos semanais, promovendo revisões de código (code reviews) e garantindo 100% dos prazos.",
       "Padronização da arquitetura tecnológica e das convenções de código (Next.js, TypeScript, Node.js, PostgreSQL), orientando testes, módulos de pagamento e relatórios automatizados.",
       "Diagnóstico e resolução de crise de SEO e performance em site de cliente, migrando a aplicação para Next.js (SSR/SSG) e restabelecendo a indexação e captação de leads orgânicos.",
       "Destravou projeto paralisado por falta de insumos entregando MVP funcional em Next.js com dados provisórios; reengajou o cliente e a equipe, mentorando gerentes internos e realocando recursos.",
       "Elaboração de propostas técnicas e arquiteturais para captação de clientes, modelando automações de WhatsApp, e-commerces e arquiteturas distribuídas com APIs de IA."
     ],
     metrics: [
-      { label: "Membros Liderados", value: "16 membros" },
-      { label: "Projetos Simultâneos", value: "6 projetos" },
+      { label: "Membros Liderados", value: "12 pessoas" },
+      { label: "Projetos Simultâneos", value: "4 projetos" },
       { label: "Padrão Tecnológico", value: "Next.js + Node + Postgres" }
     ]
   },

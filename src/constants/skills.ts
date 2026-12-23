@@ -160,9 +160,9 @@ export const SKILLS: SkillCategory[] = [
     icon: "User",
     groups: [
       {
-        name: "Idiomas Certificados",
+        name: "Idiomas",
         items: [
-          { name: "Inglês B2 (EF SET 58/100 · Reading C1)", iconClass: "devicon-globe-plain", badge: "B2 Cert" },
+          { name: "Inglês intermediário", iconClass: "devicon-globe-plain" },
           { name: "Português (Nativo)", iconClass: "devicon-globe-plain" },
         ]
       },
@@ -171,7 +171,7 @@ export const SKILLS: SkillCategory[] = [
         items: [
           { name: "Autonomia & Protagonismo", iconClass: "devicon-vscode-plain" },
           { name: "Visão de Dono (Ownership)", iconClass: "devicon-trello-plain" },
-          { name: "Liderança Servidora (16 membros)", iconClass: "devicon-confluence-plain" },
+          { name: "Liderança Servidora (12 pessoas)", iconClass: "devicon-confluence-plain" },
           { name: "Negociação com Stakeholders", iconClass: "devicon-slack-plain" },
           { name: "Comunicação Assíncrona Eficaz", iconClass: "devicon-confluence-plain" },
           { name: "Aprendizado Rápido (Fast Learner)", iconClass: "devicon-aarch64-plain" },
