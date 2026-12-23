@@ -13,7 +13,7 @@ import {
 
 export function Hero() {
   const introText = 
-    `Estudante de Sistemas de Informação na UNICAMP com experiência prática em desenvolvimento full stack — Java, TypeScript, Bun, Python, SQL e Go — e liderança técnica na Atria Junior. Atuação comprovada na recuperação de projetos críticos, arquiteturas distribuídas, Clean Architecture, pipelines de CI/CD automatizados e na coordenação de 16 desenvolvedores em 6 projetos simultâneos.`;
+    `Estudante de Sistemas de Informação na UNICAMP com experiência prática em desenvolvimento full stack — Java, TypeScript, Bun, Python, SQL e Go — e liderança técnica na Atria Junior. Atuação comprovada na recuperação de projetos críticos, arquiteturas distribuídas, Clean Architecture, pipelines de CI/CD automatizados e na coordenação de 12 pessoas em 4 projetos.`;
 
   const words = introText.split(' ');
   const [visibleCount, setVisibleCount] = useState(0);
@@ -61,7 +61,7 @@ export function Hero() {
           {/* Location Badge */}
           <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-theme-border bg-theme-surface/50 text-xs font-mono text-theme-muted">
             <MapPin className="w-3.5 h-3.5 text-theme-accent" />
-            <span>{USER_DATA.location} · Brasil</span>
+            <span>{USER_DATA.location}</span>
           </div>
         </div>
 
@@ -151,7 +151,7 @@ export function Hero() {
                   ],
                 </div>
                 <div className="pl-4">
-                  <span className="text-theme-muted">leadership:</span> <span className="text-purple-400">"16 membros em 6 projetos"</span>,
+                  <span className="text-theme-muted">leadership:</span> <span className="text-purple-400">"12 pessoas em 4 projetos"</span>,
                 </div>
                 <div className="pl-4">
                   <span className="text-theme-muted">methodology:</span> <span className="text-emerald-400">"Clean Arch · CI/CD · AI-First"</span>
@@ -162,8 +162,8 @@ export function Hero() {
               {/* Key Quick Stats Footer */}
               <div className="grid grid-cols-2 border-t border-theme-border text-center divide-x divide-theme-border bg-theme-surface/50 text-xs">
                 <div className="p-3">
-                  <span className="block font-bold text-sm text-theme-text">16 Membros</span>
-                  <span className="text-[11px] text-theme-muted">6 projetos simultâneos</span>
+                  <span className="block font-bold text-sm text-theme-text">12 Pessoas</span>
+                  <span className="text-[11px] text-theme-muted">4 projetos</span>
                 </div>
                 <div className="p-3">
                   <span className="block font-bold text-sm text-theme-text">600+ Commits</span>
@@ -182,8 +182,8 @@ export function Hero() {
               <Users className="w-5 h-5" />
             </div>
             <div>
-              <div className="font-bold text-sm text-theme-text">16 Desenvolvedores</div>
-              <div className="text-xs text-theme-muted">6 projetos na Atria Jr</div>
+              <div className="font-bold text-sm text-theme-text">12 Pessoas</div>
+              <div className="text-xs text-theme-muted">4 projetos na Atria Jr</div>
             </div>
           </div>
 

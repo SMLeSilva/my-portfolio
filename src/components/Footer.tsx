@@ -96,7 +96,7 @@ export function Footer() {
 
               <div className="flex items-center gap-3">
                 <MapPin className="w-4 h-4 text-theme-accent" />
-                <span>{USER_DATA.location} · Brasil (GMT-3)</span>
+                <span>{USER_DATA.location} (GMT-3)</span>
               </div>
             </div>
 
@@ -255,7 +255,7 @@ export function Footer() {
         {/* Bottom Credits & Copyright */}
         <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-mono text-theme-muted">
           <div>
-            © 2026 {USER_DATA.name} · Limeira, SP
+            © 2026 {USER_DATA.name}
           </div>
 
           <div className="flex items-center gap-1.5">

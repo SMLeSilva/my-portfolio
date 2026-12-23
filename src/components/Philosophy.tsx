@@ -19,7 +19,7 @@ export function Philosophy() {
       title: 'Liderança Servidora & Coordenação de Squads',
       icon: GitFork,
       description: 
-        'Gestão de 16 membros em 6 projetos simultâneos na Atria Junior. Foco em autonomia, code reviews construtivos, reversão de projetos travados e alinhamento técnico claro entre gerentes, clientes e desenvolvedores.',
+        'Gestão de 12 pessoas em 4 projetos na Atria Junior. Foco em autonomia, code reviews construtivos, reversão de projetos travados e alinhamento técnico claro entre gerentes, clientes e desenvolvedores.',
       tag: 'Gestão & Produtividade',
     },
     {
