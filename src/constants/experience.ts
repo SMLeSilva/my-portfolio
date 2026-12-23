@@ -30,7 +30,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     role: "Gerente de Projetos",
     period: "Jun 2025 — Dez 2025",
     description: [
-      "Liderança de equipe multidisciplinar de 5 desenvolvedores sob Scrum e Kanban no projeto FutTest (Mobile Flutter + Backend Node.js/TypeScript).",
+      "Liderança de equipe multidisciplinar de 5 desenvolvedores sob Scrum e Kanban em plataforma de gestão esportiva (Mobile Flutter + Backend Node.js/TypeScript).",
       "Orquestração do ciclo de vida de desenvolvimento com mais de 600 commits e 30+ Pull Requests aprovados, assegurando 100% de cumprimento dos prazos e metas.",
       "Garantia da entrega de módulos de alta criticidade: autenticação multi-perfil (8 papéis de usuário com RBAC), recuperação de senhas por e-mail, painel administrativo de indicadores e análise de atletas.",
       "Gestão de comunicação direta com stakeholders e priorização técnica de backlog, mitigando riscos e eliminando impedimentos operacionais."
