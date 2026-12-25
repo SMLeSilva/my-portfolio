@@ -1,13 +1,30 @@
-# Samuel Rodrigues — Portfólio
+<p align="center">
+  <img src="assets/header.svg" alt="Samuel Rodrigues — portfólio" width="100%">
+</p>
 
-**[smlesilva.vercel.app](https://smlesilva.vercel.app)**
+<p align="center">
+  <strong><a href="https://smlesilva.vercel.app">smlesilva.vercel.app</a></strong>
+</p>
 
-Meu portfólio pessoal: projetos, experiência, formação e contato, numa página editorial direta — tipografia grande, fundo off-white e preto, sem enfeite.
+<p align="center">
+  Meu portfólio pessoal: projetos, experiência, formação e contato, numa página<br>
+  editorial direta — tipografia grande, fundo off-white e preto, sem enfeite.
+</p>
 
-![TypeScript](https://img.shields.io/badge/TypeScript-111111?style=flat-square&logo=typescript&logoColor=white)
-![React](https://img.shields.io/badge/React-111111?style=flat-square&logo=react&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-111111?style=flat-square&logo=vite&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-111111?style=flat-square&logo=tailwindcss&logoColor=white)
+<p align="center">
+  <a href="https://smlesilva.vercel.app">
+    <img src="assets/site.png" alt="Página inicial do portfólio" width="100%">
+  </a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/TypeScript-111111?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript">
+  <img src="https://img.shields.io/badge/React-111111?style=flat-square&logo=react&logoColor=white" alt="React">
+  <img src="https://img.shields.io/badge/Vite-111111?style=flat-square&logo=vite&logoColor=white" alt="Vite">
+  <img src="https://img.shields.io/badge/Tailwind_CSS-111111?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS">
+</p>
+
+---
 
 ## O que o site mostra
 
@@ -34,8 +51,8 @@ Os dados do site (projetos, experiências, habilidades) ficam em arquivos de con
 Pré-requisito: Node.js 18+.
 
 ```bash
-git clone https://github.com/SMLeSilva/my-portfolio.git
-cd my-portfolio
+git clone https://github.com/SMLeSilva/portfolio.git
+cd portfolio
 npm install
 npm run dev
 ```
@@ -59,6 +76,9 @@ src/
   App.tsx       composição da página
 public/
   projects/     capturas dos projetos em destaque
+assets/
+  header.svg    cabeçalho deste README
+  site.png      captura da página inicial
 ```
 
 ## Licença
